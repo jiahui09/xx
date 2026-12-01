@@ -1,0 +1,82 @@
+filters:
+  and:
+  - file.ext == "md"
+  - or:
+    - file.inFolder("世界观")
+    - file.inFolder("玩法")
+    - file.inFolder("决策")
+    - file.inFolder("来源")
+views:
+- type: table
+  name: 全部文档
+  order: &id001
+  - file.name
+  - note.id
+  - note.type
+  - note.status
+  - note.evidence
+  - note.sources
+  - note.parent
+  - note.related
+  - note.depends_on
+  - note.derived_from
+  - note.contradicts
+  - note.reviewed
+  - note.review_date
+  - note.tags
+- type: table
+  name: 待审核
+  filters: note.status == "review"
+  order: *id001
+- type: table
+  name: 未定稿
+  filters: note.status == "draft"
+  order: *id001
+- type: table
+  name: 已确认
+  filters: note.status == "approved"
+  order: *id001
+- type: table
+  name: 未核实
+  filters: note.evidence == "unverified"
+  order: *id001
+- type: table
+  name: 待复核
+  filters: note.reviewed == false || !file.hasProperty("reviewed")
+  order: *id001
+- type: table
+  name: 已废弃
+  filters: note.status == "deprecated"
+  order: *id001
+- type: table
+  name: 缺失编号或归属
+  filters:
+    or:
+    - '!file.hasProperty("id")'
+    - note.id == null
+    - note.id == ""
+    - '!file.hasProperty("parent")'
+    - note.parent == null
+    - note.parent == ""
+  order: *id001
+- type: table
+  name: 缺失来源或关系字段
+  filters:
+    or:
+    - '!file.hasProperty("sources")'
+    - note.sources == null
+    - note.type != "source" && note.sources.isEmpty()
+    - '!file.hasProperty("related")'
+    - '!file.hasProperty("depends_on")'
+    - '!file.hasProperty("derived_from")'
+    - '!file.hasProperty("contradicts")'
+  order: *id001
+- type: table
+  name: 冲突登记
+  filters: file.hasTag("review/conflict") || (file.hasProperty("contradicts") && !note.contradicts.isEmpty())
+  order: *id001
+- type: table
+  name: 审核记录不一致
+  filters: (note.reviewed == true && note.review_date == null) || (note.reviewed ==
+    false && note.review_date != null)
+  order: *id001
