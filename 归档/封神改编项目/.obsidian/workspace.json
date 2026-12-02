@@ -11,10 +11,14 @@
             "id": "9e646eeb84e3c9b5",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "Obsidian组织方案.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "新标签页"
+              "title": "Obsidian组织方案"
             }
           }
         ]
@@ -95,6 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
+                "file": "Obsidian组织方案.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -113,6 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
+                "file": "Obsidian组织方案.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -155,6 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "Obsidian组织方案.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -182,10 +189,12 @@
   },
   "active": "9e646eeb84e3c9b5",
   "lastOpenFiles": [
-    "Obsidian组织方案.md",
-    "世界观大纲.md",
-    "世界观/WR-001 元炁守恒.md",
     "README.md",
+    "世界观大纲.md",
+    "依据与决策.md",
+    "玩法设计.md",
+    "Obsidian组织方案.md",
+    "世界观/WR-001 元炁守恒.md",
     "来源索引.md",
     "玩法设计索引.md",
     "设计决策索引.md",
